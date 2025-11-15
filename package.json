@@ -8,7 +8,8 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
-    "cdk": "cdk"
+    "cdk": "cdk",
+    "frontend": "http-server frontend -a 127.0.0.1 -p 5173 -c-1"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
@@ -17,10 +18,13 @@
     "ts-jest": "^29.2.5",
     "aws-cdk": "2.1031.2",
     "ts-node": "^10.9.2",
-    "typescript": "~5.6.3"
+    "typescript": "~5.6.3",
+    "http-server": "^14.1.1"
   },
   "dependencies": {
     "aws-cdk-lib": "2.215.0",
-    "constructs": "^10.0.0"
+    "constructs": "^10.0.0",
+    "@aws-sdk/client-ec2": "^3.676.0",
+    "@aws-sdk/client-ssm": "^3.676.0"
   }
 }
