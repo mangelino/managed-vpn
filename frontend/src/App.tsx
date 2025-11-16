@@ -43,22 +43,23 @@ function App() {
   }
 
   return (
-    <Authenticator>
+    <Authenticator hideSignUp className='py-8'>
       {({ signOut, user }) => (
-        <div className="min-h-screen bg-background">
-          <div className="container mx-auto px-4 py-8 max-w-5xl">
-            <header className="mb-8 flex justify-between items-start">
-              <div>
-                <h1 className="text-4xl font-bold text-foreground">Massi VPNs Italy</h1>
-                <p className="text-muted-foreground mt-2">Manage your WireGuard VPN instance</p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Signed in as: {user?.signInDetails?.loginId || user?.username}
-                </p>
+        <div className="min-h-screen bg-background flex flex-col">
+          <div className="container mx-auto px-4 py-8 max-w-5xl flex-1">
+            <header className="mb-8">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h1 className="text-4xl font-bold text-foreground">Massi VPNs Italy</h1>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Signed in as: {user?.signInDetails?.loginId || user?.username}
+                  </p>
+                </div>
+                <Button onClick={signOut} variant="outline" className="gap-2 hidden sm:flex">
+                  <LogOut className="h-4 w-4" />
+                  Sign Out
+                </Button>
               </div>
-              <Button onClick={signOut} variant="outline" className="gap-2">
-                <LogOut className="h-4 w-4" />
-                Sign Out
-              </Button>
             </header>
 
             <div className="space-y-6">
@@ -76,6 +77,13 @@ function App() {
               
               <ActivityLog logs={logs} />
             </div>
+          </div>
+          
+          <div className="sm:hidden sticky bottom-0 bg-background/95 backdrop-blur-sm border-t border-border p-4">
+            <Button onClick={signOut} variant="outline" className="w-full gap-2">
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </Button>
           </div>
         </div>
       )}

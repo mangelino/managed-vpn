@@ -49,7 +49,8 @@ export function ControlPanel({ onLog, onConfigReceived, onInstanceStateChange }:
             <Power className={`h-8 w-8 ${isInstanceOn ? 'text-accent' : 'text-gray-500'}`} />
             <div>
               <h3 className="text-xl font-semibold">
-                {isInstanceOn ? 'Instance Running' : 'Instance Stopped'}
+                <span className="hidden sm:inline">{isInstanceOn ? 'Instance Running' : 'Instance Stopped'}</span>
+                <span className="sm:hidden">{isInstanceOn ? 'Running' : 'Stopped'}</span>
               </h3>
               <p className="text-sm text-gray-400">
                 {isInstanceOn ? 'VPN server is active' : 'VPN server is offline'}

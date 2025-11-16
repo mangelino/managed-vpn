@@ -13,15 +13,16 @@ export function ActivityLog({ logs }: ActivityLogProps) {
     <Card>
       <CardHeader>
         <div className="flex items-start justify-between">
-          <div>
+          <div className="grow">
             <CardTitle>Activity Log</CardTitle>
             <CardDescription>
               Recent API calls and responses
             </CardDescription>
           </div>
+          
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="text-muted-foreground hover:text-foreground transition-colors !bg-transparent !border-none p-0 m-0 cursor-pointer outline-none focus:outline-none active:outline-none"
+            className="text-muted-foreground hover:text-foreground transition-colors !bg-transparent !border-none p-0 m-0 cursor-pointer outline-none focus:outline-none active:outline-none grow-0 w-6"
             style={{ background: 'transparent', border: 'none' }}
             aria-label={isCollapsed ? 'Expand activity log' : 'Collapse activity log'}
           >
