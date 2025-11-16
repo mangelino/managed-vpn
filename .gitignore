@@ -6,3 +6,13 @@ node_modules
 # CDK asset staging directory
 .cdk.staging
 cdk.out
+
+# Amplify
+.amplify/
+amplify_outputs.json
+frontend/dist/
+frontend/node_modules/
+
+# amplify
+amplify_outputs*
+amplifyconfiguration*

@@ -1,103 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VPN Control Plane Client</title>
-    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app">
-      <header>
-        <h1>VPN Control Plane Client</h1>
-        
-      </header>
-
-      <details class="panel collapsible" open>
-        <summary>Control Plane Settings</summary>
-        <div class="grid">
-          <label>
-            Hosted UI Domain
-            <input
-              id="hostedDomain"
-              type="url"
-              placeholder="https://vpn-wired.auth.eu-west-1.amazoncognito.com"
-              value="https://vpn-wired.auth.eu-south-1.amazoncognito.com"
-            />
-          </label>
-          <label>
-            App Client ID
-            <input
-              id="clientId"
-              type="text"
-              placeholder="4r1exampleappclient"
-              value="42pobs7hquioenf29l3al796tj"
-            />
-          </label>
-          <label>
-            Redirect URI
-            <input
-              id="redirectUri"
-              type="url"
-              placeholder="http://127.0.0.1:5173/"
-              value="http://127.0.0.1:5173/"
-            />
-          </label>
-          <label>
-            API Base URL
-            <input
-              id="apiUrl"
-              type="url"
-              placeholder="https://xxxx.execute-api.region.amazonaws.com/prod"
-              value="https://ucr60u4mn4.execute-api.eu-south-1.amazonaws.com/prod/"
-            />
-          </label>
-        </div>
-
-        <label>
-          Cognito ID Token
-          <textarea
-            id="idToken"
-            rows="4"
-            placeholder="Captured after Cognito login"
-          ></textarea>
-        </label>
-
-        <div class="actions">
-          <button id="hostedLoginBtn">Open Cognito Login</button>
-          <button id="saveSettings">Save Settings</button>
-          <button id="clearSettings" class="secondary">Clear</button>
-        </div>
-        <p class="hint">
-          After a successful login, Cognito redirects back with tokens in the
-          URL fragment. The page captures the ID token automatically and stores
-          it for API calls.
-        </p>
-      </details>
-
-      <section class="panel">
-        <div class="actions">
-          <button id="startBtn">Start Instance</button>
-          <button id="stopBtn" class="secondary">Stop Instance</button>
-          <button id="configBtn" class="accent">Fetch Peer Config</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Peer Configuration</h2>
-        <img
-          id="peerConfigImage"
-          alt="WireGuard peer QR code"
-          class="peer-config-image"
-          hidden
-        />
-      </section>
-
-      <section class="panel">
-        <h2>Activity Log</h2>
-        <pre id="activityLog" class="log"></pre>
-      </section>
-    </main>
-    <script src="./scripts/app.js" type="module"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

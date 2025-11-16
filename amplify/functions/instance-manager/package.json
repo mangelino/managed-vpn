@@ -1,0 +1,9 @@
+{
+  "name": "instance-manager",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-ec2": "^3.0.0",
+    "@aws-sdk/client-ssm": "^3.0.0"
+  }
+}
