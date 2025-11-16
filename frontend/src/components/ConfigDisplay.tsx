@@ -1,17 +1,36 @@
+import { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { QrCode } from 'lucide-react'
+import { QrCode, Download } from 'lucide-react'
 
 interface ConfigDisplayProps {
   peerConfig: string | null
+  onFetchConfig: () => Promise<void>
+  isInstanceOn: boolean
 }
 
-export function ConfigDisplay({ peerConfig }: ConfigDisplayProps) {
+export function ConfigDisplay({ peerConfig, onFetchConfig, isInstanceOn }: ConfigDisplayProps) {
+  const [loading, setLoading] = useState(false)
+
+  const handleClick = async () => {
+    if (!isInstanceOn || peerConfig) return
+    
+    setLoading(true)
+    try {
+      await onFetchConfig()
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Peer Configuration</CardTitle>
         <CardDescription>
-          Scan this QR code with your WireGuard client to connect
+          {peerConfig 
+            ? 'Scan this QR code with your WireGuard client to connect'
+            : 'Click below to fetch your configuration'
+          }
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -24,11 +43,26 @@ export function ConfigDisplay({ peerConfig }: ConfigDisplayProps) {
             />
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
-            <QrCode className="h-16 w-16 mb-4 opacity-50" />
-            <p>No configuration available</p>
-            <p className="text-sm">Start an instance and fetch the config</p>
-          </div>
+          <button
+            onClick={handleClick}
+            disabled={!isInstanceOn || loading}
+            className="w-full flex flex-col items-center justify-center py-12 text-gray-400 hover:text-gray-300 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 rounded-lg hover:bg-background/50"
+          >
+            {loading ? (
+              <>
+                <Download className="h-16 w-16 mb-4 opacity-50 animate-pulse" />
+                <p>Fetching configuration...</p>
+              </>
+            ) : (
+              <>
+                <QrCode className="h-16 w-16 mb-4 opacity-50" />
+                <p>{isInstanceOn ? 'Click to fetch configuration' : 'Start instance to fetch config'}</p>
+                <p className="text-sm mt-1">
+                  {isInstanceOn ? 'Get your WireGuard QR code' : 'Instance must be running'}
+                </p>
+              </>
+            )}
+          </button>
         )}
       </CardContent>
     </Card>

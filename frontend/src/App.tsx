@@ -6,10 +6,12 @@ import { ConfigDisplay } from './components/ConfigDisplay'
 import { ActivityLog } from './components/ActivityLog'
 import { Button } from './components/ui/button'
 import { LogOut } from 'lucide-react'
+import * as api from './api'
 
 function App() {
   const [peerConfig, setPeerConfig] = useState<string | null>(null)
   const [logs, setLogs] = useState<string[]>([])
+  const [isInstanceOn, setIsInstanceOn] = useState(false)
 
   const addLog = (message: string, detail?: any) => {
     const timestamp = new Date().toLocaleTimeString()
@@ -19,6 +21,25 @@ function App() {
       logEntry += `\n${formatted}`
     }
     setLogs(prev => [logEntry, ...prev])
+  }
+
+  const handleFetchConfig = async () => {
+    try {
+      const response = await api.getConfig()
+      addLog('Get config request completed', response)
+      
+      // Check if the config is PENDING or not a valid QR code
+      const config = response.peerConfig
+      if (config && config !== 'PENDING') {
+        setPeerConfig(config)
+      } else {
+        addLog('Configuration is still pending, please try again in a moment')
+        setPeerConfig(null)
+      }
+    } catch (error) {
+      addLog(`Error getting config: ${(error as Error).message}`)
+      setPeerConfig(null)
+    }
   }
 
   return (
@@ -44,9 +65,14 @@ function App() {
               <ControlPanel 
                 onLog={addLog}
                 onConfigReceived={setPeerConfig}
+                onInstanceStateChange={setIsInstanceOn}
               />
               
-              <ConfigDisplay peerConfig={peerConfig} />
+              <ConfigDisplay 
+                peerConfig={peerConfig}
+                onFetchConfig={handleFetchConfig}
+                isInstanceOn={isInstanceOn}
+              />
               
               <ActivityLog logs={logs} />
             </div>

@@ -1,50 +1,38 @@
 import { useState } from 'react'
-import { Button } from './ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Play, Square, Download } from 'lucide-react'
+import { Switch } from './ui/switch'
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+import { Power } from 'lucide-react'
 import * as api from '../api'
 
 interface ControlPanelProps {
   onLog: (message: string, detail?: any) => void
   onConfigReceived: (config: string | null) => void
+  onInstanceStateChange: (isOn: boolean) => void
 }
 
-export function ControlPanel({ onLog, onConfigReceived }: ControlPanelProps) {
+export function ControlPanel({ onLog, onConfigReceived, onInstanceStateChange }: ControlPanelProps) {
   const [loading, setLoading] = useState(false)
+  const [isInstanceOn, setIsInstanceOn] = useState(false)
 
-  const handleStart = async () => {
+  const handleToggleInstance = async (checked: boolean) => {
     setLoading(true)
     try {
-      const response = await api.startInstance()
-      onLog('Start instance request completed', response)
+      if (checked) {
+        const response = await api.startInstance()
+        onLog('Start instance request completed', response)
+        setIsInstanceOn(true)
+        onInstanceStateChange(true)
+      } else {
+        const response = await api.stopInstance()
+        onLog('Stop instance request completed', response)
+        setIsInstanceOn(false)
+        onInstanceStateChange(false)
+        onConfigReceived(null)
+      }
     } catch (error) {
-      onLog(`Error starting instance: ${(error as Error).message}`)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleStop = async () => {
-    setLoading(true)
-    try {
-      const response = await api.stopInstance()
-      onLog('Stop instance request completed', response)
-    } catch (error) {
-      onLog(`Error stopping instance: ${(error as Error).message}`)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleGetConfig = async () => {
-    setLoading(true)
-    try {
-      const response = await api.getConfig()
-      onLog('Get config request completed', response)
-      onConfigReceived(response.peerConfig ?? null)
-    } catch (error) {
-      onLog(`Error getting config: ${(error as Error).message}`)
-      onConfigReceived(null)
+      onLog(`Error ${checked ? 'starting' : 'stopping'} instance: ${(error as Error).message}`)
+      setIsInstanceOn(!checked)
+      onInstanceStateChange(!checked)
     } finally {
       setLoading(false)
     }
@@ -53,37 +41,26 @@ export function ControlPanel({ onLog, onConfigReceived }: ControlPanelProps) {
   return (
     <Card>
       <CardHeader>
-       
-        
+        <CardTitle>VPN Instance Control</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-wrap gap-3">
-          <Button 
-            onClick={handleStart} 
+        <div className="flex items-center justify-between p-6 bg-background/50 rounded-lg">
+          <div className="flex items-center gap-4">
+            <Power className={`h-8 w-8 ${isInstanceOn ? 'text-accent' : 'text-gray-500'}`} />
+            <div>
+              <h3 className="text-xl font-semibold">
+                {isInstanceOn ? 'Instance Running' : 'Instance Stopped'}
+              </h3>
+              <p className="text-sm text-gray-400">
+                {isInstanceOn ? 'VPN server is active' : 'VPN server is offline'}
+              </p>
+            </div>
+          </div>
+          <Switch
+            checked={isInstanceOn}
+            onCheckedChange={handleToggleInstance}
             disabled={loading}
-            className="gap-2"
-          >
-            <Play className="h-4 w-4" />
-            Start Instance
-          </Button>
-          <Button 
-            onClick={handleStop} 
-            disabled={loading}
-            variant="destructive"
-            className="gap-2"
-          >
-            <Square className="h-4 w-4" />
-            Stop Instance
-          </Button>
-          <Button 
-            onClick={handleGetConfig} 
-            disabled={loading}
-            variant="secondary"
-            className="gap-2"
-          >
-            <Download className="h-4 w-4" />
-            Fetch Config
-          </Button>
+          />
         </div>
       </CardContent>
     </Card>
